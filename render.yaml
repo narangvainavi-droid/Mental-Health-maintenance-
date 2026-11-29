@@ -1,0 +1,17 @@
+# Tells Render how to publish this website. Upload this file to GitHub with app.py.
+services:
+  - type: web
+    name: mental-health-maintenance
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: FLASK_ENV
+        value: production
+      - key: CLAUDE_MODEL
+        value: claude-sonnet-5-5
+      - key: ANTHROPIC_API_KEY
+        sync: false
